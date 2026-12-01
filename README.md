@@ -1,7 +1,7 @@
-# Tween-Machine
+# Turntable Tool
 
 ## Description
 
-This script is a tool for animators that use Maya for the purpose of adjusting and fine-tuning timing between animation frames. The movement aspect is the foundation of animation, to which proper timing makes or breaks the believability of an animation itself.
+This script is a tool for 3D modelers for the purpose of creating a 360 view of a build in Maya. To ensure a smooth view, the tool allows the modeler to customize the camera location as well as its recording seconds and generates the results automatically.
 
-To smooth the flow of work, automating the process of movement between one keyframe to the next will leave it less to guesswork and more to logic and mathematic accuracy.
+This tool is useful for 3D modelers because it allows the modeler to quickly and easily display builds to record turnarounds where the job done faster without sacrificing necessary pipeline steps.
