@@ -29,9 +29,22 @@ def create_turntable_animation(radius, invert_animation):
     cmds.playbackOptions(min=0, max=60)
 
 
+def turntableGUI():
+    if cmds.window("turntableUI", exists=True):
+        cmds.deleteUI("turntableUI", window=True)
+
+    window = cmds.window("turntableUI", title="Turntable Animation", widthHeight=(300, 220))
+
+    cmds.columnLayout(adjustableColumn=False)
+
+    cmds.text(label="Turntable Animation Settings")
+
+    cmds.showWindow(window)
+
+
 # import turntabletool
 # import importlib
 # importlib.reload(turntabletool)
 
-# win=turntabletool.create_turntable_animation()
+# win=turntabletool.turntableGUI()
 # win.show()
