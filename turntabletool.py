@@ -39,6 +39,18 @@ def turntableGUI():
 
     cmds.text(label="Turntable Animation Settings")
 
+    radius_field = cmds.floatFieldGrp(label="Radius:", value1=10.0)
+    frames_field = cmds.intFieldGrp(label="Frames:", value1=60)
+
+    invert_checkbox = cmds.checkBox(label="Invert Animation", value=False)
+
+    cmds.button(label="Create Turntable Animation", 
+                command=lambda x: create_turntable_animation(
+                    cmds.floatFieldGrp(radius_field, q=True, value1=True),
+                    cmds.intFieldGrp(frames_field, q=True, value1=True),
+                    cmds.checkBox(invert_checkbox, q=True, value=True)
+                ))
+
     cmds.showWindow(window)
 
 
