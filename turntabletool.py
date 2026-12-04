@@ -1,8 +1,10 @@
 import maya.cmds as cmds
 import math
 
-def create_turntable_animation(radius, invert_animation):
+def create_turntable_animation(radius, frames, angle_offset, invert_animation):
     selected_obj = cmds.ls(selection=True)
+    if not selected_obj:
+        cmds.error("No object selected for turntable animation.")
 
     obj_position = cmds.xform(selected_obj[0], q=True, ws=True, t=True)
 
@@ -13,8 +15,8 @@ def create_turntable_animation(radius, invert_animation):
     cmds.aimConstraint(selected_obj[0], camera, aimVector=(0, 0, -1), upVector=(0, 1, 0), \
                        worldUpType="vector", worldUpVector=(0, 1, 0))
 
-    for frame in range(0, 60 + 1):
-        angle = math.radians(((frame / 60) * 360) % 360)
+    for frame in range(0, frames + 1):
+        angle = math.radians(((frame / frames) * 360 + angle_offset) % 360)
         if invert_animation:
             angle = -angle
 
@@ -26,7 +28,7 @@ def create_turntable_animation(radius, invert_animation):
         cmds.setKeyframe(camera, attribute="translateX", t=frame)
         cmds.setKeyframe(camera, attribute="translateZ", t=frame)
 
-    cmds.playbackOptions(min=0, max=60)
+    cmds.playbackOptions(min=0, max=frames)
 
 
 def turntableGUI():
